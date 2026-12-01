@@ -1,0 +1,23 @@
+{
+  "name": "festibot",
+  "version": "3.0.0",
+  "private": true,
+  "description": "FestiBot: plugin-driven holiday interactions for Discord.",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "lint": "node scripts/lint.js",
+    "plugin:new": "node scripts/new-plugin.js",
+    "check": "npm run lint && npm run test"
+  },
+  "dependencies": {
+    "discord.js": "^14.17.0",
+    "dotenv": "^16.4.5"
+  },
+  "license": "MIT"
+}

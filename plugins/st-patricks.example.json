@@ -1,0 +1,239 @@
+{
+  "$schema": "../docs/plugin.schema.json",
+  "id": "st-patricks-example",
+  "version": 1,
+  "theme": {
+    "name": "St. Patrick's Day",
+    "emoji": "🍀",
+    "description": "Find lucky charms and collect seasonal rewards."
+  },
+  "branding": {
+    "displayName": "FestiBot",
+    "avatarUrl": "",
+    "bannerUrl": ""
+  },
+  "commands": {
+    "rootDescription": "St. Patrick's Day 2026 controls for FestiBot.",
+    "player": {
+      "progress": {
+        "name": "progress",
+        "description": "Check your lucky trinket collection progress."
+      },
+      "guesses": {
+        "name": "guesses",
+        "description": "Review your guessed St. Patrick's keywords."
+      },
+      "leaderboard": {
+        "name": "leaderboard",
+        "description": "Show the top lucky trinket collectors."
+      },
+      "theme": {
+        "name": "theme",
+        "description": "Show the active holiday theme."
+      }
+    },
+    "admin": {
+      "activate": {
+        "name": "activate",
+        "description": "Activate a plugin permanently or until a date."
+      },
+      "scheduleAdd": {
+        "name": "schedule-add",
+        "description": "Schedule a plugin activation window."
+      },
+      "scheduleList": {
+        "name": "schedule-list",
+        "description": "List plugin activation schedules."
+      },
+      "scheduleRemove": {
+        "name": "schedule-remove",
+        "description": "Remove a schedule by id."
+      },
+      "scheduleClear": {
+        "name": "schedule-clear",
+        "description": "Clear all schedules."
+      },
+      "reload": {
+        "name": "reload",
+        "description": "Reload plugin files from disk."
+      },
+      "branding": {
+        "name": "branding",
+        "description": "Set or clear avatar/banner override."
+      },
+      "resetUser": {
+        "name": "reset-user",
+        "description": "Reset one player's St. Patrick's progress."
+      },
+      "resetPlugin": {
+        "name": "reset-plugin",
+        "description": "Reset all St. Patrick's progress for this server."
+      },
+      "status": {
+        "name": "status",
+        "description": "Show St. Patrick's runtime status."
+      }
+    }
+  },
+  "messages": {
+    "deniedModOnly": "Only mods can run this command.",
+    "noGuild": "Use this command in a server channel.",
+    "notConfiguredGuild": "This bot is scoped to a different server.",
+    "reloadDone": "St. Patrick's Day plugin data reloaded.",
+    "activationDone": "Theme activation updated.",
+    "scheduleAdded": "Theme schedule added.",
+    "scheduleRemoved": "Theme schedule removed.",
+    "scheduleCleared": "All theme schedules cleared.",
+    "brandingUpdated": "Theme branding override updated.",
+    "brandingCleared": "Theme branding override cleared.",
+    "errorGeneric": "A shamrock-side error occurred. Check the bot error channel."
+  },
+  "logs": {
+    "awardTemplate": "[St. Patrick's] {USER} found {ITEM} ({COUNT}/{TOTAL})",
+    "adminTemplate": "[St. Patrick's] admin action={ACTION} by {USER}",
+    "scheduleTemplate": "[St. Patrick's] schedule changed: {DETAILS}"
+  },
+  "games": {
+    "keywordHunt": {
+      "enabled": false,
+      "eventWindow": {
+        "start": "2030-03-13T00:00:00.000Z",
+        "end": "2030-03-17T23:59:59.999Z"
+      },
+      "watchedChannelIds": [],
+      "cooldown": {
+        "minMinutes": 4,
+        "maxMinutes": 18,
+        "tauntDuringCooldown": true,
+        "tauntMode": "time",
+        "tauntMinSeconds": 90,
+        "tauntEveryAttempts": 4,
+        "emojiDuringCooldown": {
+          "enabled": true,
+          "emojis": [
+            "🍀",
+            "🌈",
+            "🪙",
+            "☘️",
+            "🚫"
+          ]
+        }
+      },
+      "rewards": {
+        "unlockAt": "2030-03-17T00:00:00.000Z",
+        "tierOneThreshold": 4,
+        "roleIds": {}
+      },
+      "messages": {
+        "found": "{USER} uncovered **{ITEM}**. Luck tally: {COUNT}/{TOTAL} 🍀",
+        "duplicate": "{USER}, **{ITEM}** is already in your lucky stash.",
+        "cooldown": "{USER}, that clue is still cooling down in the clover patch.",
+        "completionDm": "You completed the St. Patrick's collection: {TOTAL}/{TOTAL}.",
+        "obfuscation": "Invisible-character trick spotted; the leprechaun saw through it.",
+        "countingMistakeReaction": "🍀"
+      },
+      "keywordGroups": [
+        {
+          "itemName": "Shamrock Pin",
+          "keywords": [
+            "shamrock",
+            "clover",
+            "threeleaf"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** tucked in a lucky lapel. ({COUNT}/{TOTAL})",
+            "Green glow detected: {USER} claimed **{ITEM}**. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Pot of Gold Charm",
+          "keywords": [
+            "gold",
+            "potofgold",
+            "treasure"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** at the end of a suspicious rainbow. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Rainbow Ribbon",
+          "keywords": [
+            "rainbow",
+            "arc",
+            "spectrum"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** draped over the clouds. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Leprechaun Hat Token",
+          "keywords": [
+            "leprechaun",
+            "hat",
+            "greenhat"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** near a tiny set of footprints. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Horseshoe Emblem",
+          "keywords": [
+            "horseshoe",
+            "luckyshoe",
+            "ironshoe"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** hanging above the doorway. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Celtic Knot Coin",
+          "keywords": [
+            "celtic",
+            "knot",
+            "coin"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** stamped with old lucky symbols. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Emerald Lantern",
+          "keywords": [
+            "emerald",
+            "lantern",
+            "greenlight"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** glowing bright in emerald light. ({COUNT}/{TOTAL})"
+          ]
+        }
+      ]
+    },
+    "countingGame": {
+      "enabled": false,
+      "channelId": "",
+      "intervalMinutes": 23,
+      "mistakeEmojis": [
+        "🍀",
+        "🤔",
+        "🌈"
+      ]
+    },
+    "ruckus": {
+      "enabled": false,
+      "minHours": 2,
+      "maxHours": 5,
+      "messages": [
+        "A tiny green hat was spotted sprinting past the gift table. No one can confirm who wore it.",
+        "Someone rearranged the room lights into a rainbow arc while everyone looked away.",
+        "A trail of gold-foil chocolate coins appeared and ended at the snack station.",
+        "The clover banner twisted itself into a knot, then snapped back into place.",
+        "A cheerful jig played for ten seconds and stopped before anyone found the speaker."
+      ]
+    }
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "$schema": "../docs/plugin.schema.json",
+  "id": "christmas-default",
+  "version": 1,
+  "theme": {
+    "name": "Christmas",
+    "emoji": "🎄",
+    "description": "Collect holiday items, trigger festive events, and unlock roles."
+  },
+  "branding": {
+    "displayName": "FestiBot",
+    "avatarUrl": "",
+    "bannerUrl": ""
+  },
+  "commands": {
+    "rootDescription": "Christmas plugin commands for FestiBot.",
+    "player": {
+      "progress": {
+        "name": "progress",
+        "description": "Check your Christmas collection progress."
+      },
+      "guesses": {
+        "name": "guesses",
+        "description": "Review guessed Christmas keywords."
+      },
+      "leaderboard": {
+        "name": "leaderboard",
+        "description": "Show the top Christmas collectors."
+      },
+      "theme": {
+        "name": "theme",
+        "description": "Show the active holiday theme."
+      }
+    },
+    "admin": {
+      "activate": {
+        "name": "activate",
+        "description": "Activate a plugin permanently or until a date."
+      },
+      "scheduleAdd": {
+        "name": "schedule-add",
+        "description": "Schedule a plugin activation window."
+      },
+      "scheduleList": {
+        "name": "schedule-list",
+        "description": "List plugin activation schedules."
+      },
+      "scheduleRemove": {
+        "name": "schedule-remove",
+        "description": "Remove a schedule by id."
+      },
+      "scheduleClear": {
+        "name": "schedule-clear",
+        "description": "Clear all schedules."
+      },
+      "reload": {
+        "name": "reload",
+        "description": "Reload plugin files from disk."
+      },
+      "branding": {
+        "name": "branding",
+        "description": "Set or clear avatar/banner override."
+      },
+      "resetUser": {
+        "name": "reset-user",
+        "description": "Reset one player's Christmas progress."
+      },
+      "resetPlugin": {
+        "name": "reset-plugin",
+        "description": "Reset all Christmas progress for this server."
+      },
+      "status": {
+        "name": "status",
+        "description": "Show Christmas runtime status."
+      }
+    }
+  },
+  "messages": {
+    "deniedModOnly": "Only mods can run this command.",
+    "noGuild": "Use this command in a server channel.",
+    "notConfiguredGuild": "This bot is scoped to a different server.",
+    "reloadDone": "Christmas plugin data reloaded.",
+    "activationDone": "Theme activation updated.",
+    "scheduleAdded": "Theme schedule added.",
+    "scheduleRemoved": "Theme schedule removed.",
+    "scheduleCleared": "All theme schedules cleared.",
+    "brandingUpdated": "Theme branding override updated.",
+    "brandingCleared": "Theme branding override cleared.",
+    "errorGeneric": "A workshop error occurred. Check the bot error channel."
+  },
+  "logs": {
+    "awardTemplate": "[Christmas] {USER} found {ITEM} ({COUNT}/{TOTAL})",
+    "adminTemplate": "[Christmas] admin action={ACTION} by {USER}",
+    "scheduleTemplate": "[Christmas] schedule changed: {DETAILS}"
+  },
+  "games": {
+    "keywordHunt": {
+      "enabled": false,
+      "eventWindow": {
+        "start": "2030-12-01T00:00:00.000Z",
+        "end": "2030-12-31T23:59:59.999Z"
+      },
+      "watchedChannelIds": [],
+      "cooldown": {
+        "minMinutes": 5,
+        "maxMinutes": 25,
+        "tauntDuringCooldown": true,
+        "tauntMode": "time",
+        "tauntMinSeconds": 120,
+        "tauntEveryAttempts": 5,
+        "emojiDuringCooldown": {
+          "enabled": true,
+          "emojis": [
+            "❄️",
+            "⛄",
+            "🎁",
+            "🧊",
+            "🚫"
+          ]
+        }
+      },
+      "rewards": {
+        "unlockAt": "2030-12-24T00:00:00.000Z",
+        "tierOneThreshold": 10,
+        "roleIds": {}
+      },
+      "messages": {
+        "found": "{USER} discovered **{ITEM}**. Festive progress: {COUNT}/{TOTAL}.",
+        "duplicate": "{USER}, **{ITEM}** is already in your holiday collection.",
+        "cooldown": "{USER}, that item is cooling down in the workshop.",
+        "completionDm": "You completed the Christmas collection ({TOTAL}/{TOTAL}).",
+        "obfuscation": "Invisible-character trick detected; the workshop still caught it.",
+        "countingMistakeReaction": "🤔"
+      },
+      "keywordGroups": [
+        {
+          "itemName": "Frosty Friend",
+          "keywords": [
+            "snowman",
+            "frosty",
+            "olaf"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** near the front porch. ({COUNT}/{TOTAL})",
+            "Workshop alert: {USER} unlocked **{ITEM}**. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Gingerbread Token",
+          "keywords": [
+            "gingerbread",
+            "cookie",
+            "gumdrop"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** in the bake station. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Mistletoe Marker",
+          "keywords": [
+            "mistletoe",
+            "kiss",
+            "pucker"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** hanging above the doorway. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Bauble Beacon",
+          "keywords": [
+            "ornament",
+            "bauble",
+            "tinsel-ball"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** by the tree lights. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Sleigh Signal",
+          "keywords": [
+            "sleigh",
+            "reindeer",
+            "rudy"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** in the garage bay. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Cocoa Crest",
+          "keywords": [
+            "cocoa",
+            "hot chocolate",
+            "marshmallow"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** by the cocoa kettle. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Fireplace Pass",
+          "keywords": [
+            "fireplace",
+            "chimney",
+            "hearth"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** beside the hearth. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Stocking Stamp",
+          "keywords": [
+            "stocking",
+            "sock",
+            "mantel"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** on the mantel row. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Sparkle Ribbon",
+          "keywords": [
+            "sparkle",
+            "glitter",
+            "ribbon"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** in the wrapping bench. ({COUNT}/{TOTAL})"
+          ]
+        },
+        {
+          "itemName": "Gift Seal",
+          "keywords": [
+            "gift",
+            "present",
+            "bow"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}** in the gift stack. ({COUNT}/{TOTAL})"
+          ]
+        }
+      ]
+    },
+    "countingGame": {
+      "enabled": false,
+      "channelId": "",
+      "intervalMinutes": 60,
+      "mistakeEmojis": [
+        "🤔",
+        "❄️"
+      ]
+    },
+    "ruckus": {
+      "enabled": false,
+      "minHours": 3,
+      "maxHours": 7,
+      "messages": [
+        "The workshop lights flickered, then stabilized. A tiny helper was seen running behind the tree.",
+        "A trail of glitter appeared across the floor and ended at the cookie tray.",
+        "Someone reorganized the gift pile by ribbon color while nobody was looking."
+      ]
+    }
+  }
+}

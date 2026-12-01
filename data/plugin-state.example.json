@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "permanentPluginId": "christmas-default",
+  "manualUntil": null,
+  "schedules": [
+    {
+      "id": "valentines-week",
+      "pluginId": "valentines-example",
+      "startIso": "2027-02-01T00:00:00.000Z",
+      "endIso": "2027-02-20T23:59:59.999Z",
+      "enabled": true
+    }
+  ],
+  "brandingOverride": {
+    "avatarUrl": null,
+    "bannerUrl": null
+  },
+  "lastAppliedBrandingKey": ""
+}

@@ -1,0 +1,28 @@
+{
+  "bot": {
+    "name": "Lucky Leprechaun",
+    "guildId": null,
+    "commandRoot": "lucky"
+  },
+  "runtime": {
+    "enabled": true,
+    "pluginsPath": "./plugins",
+    "stateFilePath": "./data/state.json",
+    "pluginStateFilePath": "./data/plugin-state.json",
+    "pluginCheckIntervalSeconds": 30
+  },
+  "logs": {
+    "activityChannelId": null,
+    "errorChannelId": null
+  },
+  "branding": {
+    "allowAdminOverrides": false,
+    "avatarUrlOverride": null,
+    "bannerUrlOverride": null
+  },
+  "security": {
+    "allowDmCommands": false,
+    "maxCommandResponseLength": 1900,
+    "maxKeywordGuessesListed": 100
+  }
+}

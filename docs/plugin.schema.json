@@ -1,0 +1,277 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FestiBot Plugin",
+  "description": "Schema for holiday plugin JSON files consumed by FestiBot.",
+  "type": "object",
+  "required": ["id", "version", "theme", "commands", "games"],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-_]{1,63}$"
+    },
+    "version": {
+      "type": "number"
+    },
+    "theme": {
+      "type": "object",
+      "required": ["name", "emoji"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "emoji": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" }
+      }
+    },
+    "branding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "displayName": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "bannerUrl": { "type": "string" }
+      }
+    },
+    "commands": {
+      "type": "object",
+      "required": ["rootDescription", "player", "admin"],
+      "additionalProperties": false,
+      "properties": {
+        "rootDescription": { "type": "string" },
+        "player": {
+          "type": "object",
+          "required": ["progress", "guesses", "leaderboard", "theme"],
+          "additionalProperties": false,
+          "properties": {
+            "progress": { "$ref": "#/definitions/commandDescriptor" },
+            "guesses": { "$ref": "#/definitions/commandDescriptor" },
+            "leaderboard": { "$ref": "#/definitions/commandDescriptor" },
+            "theme": { "$ref": "#/definitions/commandDescriptor" }
+          }
+        },
+        "admin": {
+          "type": "object",
+          "required": [
+            "activate",
+            "scheduleAdd",
+            "scheduleList",
+            "scheduleRemove",
+            "scheduleClear",
+            "reload",
+            "branding",
+            "resetUser",
+            "resetPlugin",
+            "status"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "activate": { "$ref": "#/definitions/commandDescriptor" },
+            "scheduleAdd": { "$ref": "#/definitions/commandDescriptor" },
+            "scheduleList": { "$ref": "#/definitions/commandDescriptor" },
+            "scheduleRemove": { "$ref": "#/definitions/commandDescriptor" },
+            "scheduleClear": { "$ref": "#/definitions/commandDescriptor" },
+            "reload": { "$ref": "#/definitions/commandDescriptor" },
+            "branding": { "$ref": "#/definitions/commandDescriptor" },
+            "resetUser": { "$ref": "#/definitions/commandDescriptor" },
+            "resetPlugin": { "$ref": "#/definitions/commandDescriptor" },
+            "status": { "$ref": "#/definitions/commandDescriptor" }
+          }
+        }
+      }
+    },
+    "messages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "logs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "awardTemplate": { "type": "string" },
+        "adminTemplate": { "type": "string" },
+        "scheduleTemplate": { "type": "string" }
+      }
+    },
+    "games": {
+      "type": "object",
+      "required": ["keywordHunt", "countingGame", "ruckus"],
+      "additionalProperties": false,
+      "properties": {
+        "keywordHunt": {
+          "type": "object",
+          "required": [
+            "enabled",
+            "eventWindow",
+            "watchedChannelIds",
+            "cooldown",
+            "rewards",
+            "keywordGroups"
+          ],
+          "additionalProperties": false,
+          "if": { "properties": { "enabled": { "const": true } } },
+          "then": { "properties": { "watchedChannelIds": { "minItems": 1 } } },
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "eventWindow": {
+              "type": "object",
+              "required": ["start", "end"],
+              "additionalProperties": false,
+              "properties": {
+                "start": { "type": "string", "format": "date-time" },
+                "end": { "type": "string", "format": "date-time" }
+              }
+            },
+            "watchedChannelIds": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/discordId" }
+            },
+            "cooldown": {
+              "type": "object",
+              "required": [
+                "minMinutes",
+                "maxMinutes",
+                "tauntDuringCooldown",
+                "tauntMode",
+                "tauntMinSeconds",
+                "tauntEveryAttempts",
+                "emojiDuringCooldown"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "minMinutes": { "type": "number", "exclusiveMinimum": 0 },
+                "maxMinutes": { "type": "number", "exclusiveMinimum": 0 },
+                "tauntDuringCooldown": { "type": "boolean" },
+                "tauntMode": { "type": "string", "enum": ["time", "attempts"] },
+                "tauntMinSeconds": { "type": "number", "minimum": 0 },
+                "tauntEveryAttempts": { "type": "integer", "minimum": 1 },
+                "emojiDuringCooldown": {
+                  "type": "object",
+                  "required": ["enabled", "emojis"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "enabled": { "type": "boolean" },
+                    "emojis": {
+                      "type": "array",
+                      "items": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                }
+              }
+            },
+            "rewards": {
+              "type": "object",
+              "required": ["unlockAt", "tierOneThreshold", "roleIds"],
+              "additionalProperties": false,
+              "properties": {
+                "unlockAt": { "type": "string", "format": "date-time" },
+                "tierOneThreshold": { "type": "number", "minimum": 1 },
+                "roleIds": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "tierOne": { "$ref": "#/definitions/discordId" },
+                    "completion": { "$ref": "#/definitions/discordId" }
+                  }
+                }
+              }
+            },
+            "messages": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "keywordGroups": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["itemName", "keywords"],
+                "additionalProperties": false,
+                "properties": {
+                  "itemName": { "type": "string", "minLength": 1 },
+                  "keywords": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": { "type": "string", "minLength": 1 }
+                  },
+                  "responses": {
+                    "type": "array",
+                    "items": { "type": "string", "minLength": 1 }
+                  },
+                  "responsesByKeyword": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "array",
+                      "items": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "countingGame": {
+          "type": "object",
+          "required": ["enabled", "channelId", "intervalMinutes", "mistakeEmojis"],
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "channelId": {
+              "anyOf": [
+                { "type": "string", "pattern": "^[0-9]{6,25}$" },
+                { "type": "string", "const": "" }
+              ]
+            },
+            "intervalMinutes": { "type": "number", "minimum": 1, "maximum": 1440 },
+            "mistakeEmojis": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "ruckus": {
+          "type": "object",
+          "required": ["enabled", "minHours", "maxHours", "messages"],
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "minHours": { "type": "number", "exclusiveMinimum": 0 },
+            "maxHours": { "type": "number", "exclusiveMinimum": 0 },
+            "messages": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "discordId": {
+      "type": "string",
+      "pattern": "^[0-9]{6,25}$"
+    },
+    "commandDescriptor": {
+      "type": "object",
+      "required": ["name", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,32}$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    }
+  }
+}

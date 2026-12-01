@@ -1,0 +1,161 @@
+{
+  "$schema": "../docs/plugin.schema.json",
+  "id": "valentines-example",
+  "version": 1,
+  "theme": {
+    "name": "Valentine's Day",
+    "emoji": "💘",
+    "description": "Example holiday plugin showing custom commands, game rules, and messages."
+  },
+  "branding": {
+    "displayName": "FestiBot",
+    "avatarUrl": "",
+    "bannerUrl": ""
+  },
+  "commands": {
+    "rootDescription": "Valentine controls for FestiBot.",
+    "player": {
+      "progress": {
+        "name": "hearts",
+        "description": "Show your collected Valentine items."
+      },
+      "guesses": {
+        "name": "phrases",
+        "description": "Show your guessed Valentine keywords."
+      },
+      "leaderboard": {
+        "name": "leaderboard",
+        "description": "Show the top Valentine collectors."
+      },
+      "theme": {
+        "name": "theme",
+        "description": "Show the active holiday theme."
+      }
+    },
+    "admin": {
+      "activate": {
+        "name": "activate",
+        "description": "Activate a plugin."
+      },
+      "scheduleAdd": {
+        "name": "schedule-add",
+        "description": "Schedule plugin activation."
+      },
+      "scheduleList": {
+        "name": "schedule-list",
+        "description": "List schedules."
+      },
+      "scheduleRemove": {
+        "name": "schedule-remove",
+        "description": "Remove schedule by id."
+      },
+      "scheduleClear": {
+        "name": "schedule-clear",
+        "description": "Clear all schedules."
+      },
+      "reload": {
+        "name": "reload",
+        "description": "Reload plugins."
+      },
+      "branding": {
+        "name": "branding",
+        "description": "Set or clear branding override."
+      },
+      "resetUser": {
+        "name": "reset-user",
+        "description": "Reset one player's Valentine progress."
+      },
+      "resetPlugin": {
+        "name": "reset-plugin",
+        "description": "Reset all Valentine progress for this server."
+      },
+      "status": {
+        "name": "status",
+        "description": "Show plugin status."
+      }
+    }
+  },
+  "messages": {
+    "errorGeneric": "A plugin runtime error occurred. Check the bot error log channel."
+  },
+  "logs": {
+    "awardTemplate": "[Valentine] {USER} collected {ITEM} ({COUNT}/{TOTAL})"
+  },
+  "games": {
+    "keywordHunt": {
+      "enabled": false,
+      "eventWindow": {
+        "start": "2030-02-01T00:00:00.000Z",
+        "end": "2030-02-20T23:59:59.999Z"
+      },
+      "watchedChannelIds": [],
+      "cooldown": {
+        "minMinutes": 2,
+        "maxMinutes": 12,
+        "tauntDuringCooldown": true,
+        "tauntMode": "attempts",
+        "tauntMinSeconds": 30,
+        "tauntEveryAttempts": 3,
+        "emojiDuringCooldown": {
+          "enabled": true,
+          "emojis": [
+            "💔",
+            "🕒"
+          ]
+        }
+      },
+      "rewards": {
+        "unlockAt": "2030-02-14T00:00:00.000Z",
+        "tierOneThreshold": 4,
+        "roleIds": {}
+      },
+      "messages": {
+        "found": "{USER} uncovered **{ITEM}**. ({COUNT}/{TOTAL})",
+        "duplicate": "{USER}, that one is already in your set.",
+        "cooldown": "{USER}, wait for that clue to reset.",
+        "completionDm": "You completed this Valentine's collection.",
+        "obfuscation": "Obfuscation attempt detected and normalized."
+      },
+      "keywordGroups": [
+        {
+          "itemName": "Rose Keepsake",
+          "keywords": [
+            "rose",
+            "bouquet",
+            "petal"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}**."
+          ]
+        },
+        {
+          "itemName": "Chocolate Cache",
+          "keywords": [
+            "chocolate",
+            "truffle",
+            "cocoa"
+          ],
+          "responses": [
+            "{USER} found **{ITEM}**."
+          ]
+        }
+      ]
+    },
+    "countingGame": {
+      "enabled": false,
+      "channelId": "",
+      "intervalMinutes": 60,
+      "mistakeEmojis": [
+        "🤔"
+      ]
+    },
+    "ruckus": {
+      "enabled": false,
+      "minHours": 2,
+      "maxHours": 4,
+      "messages": [
+        "A heart confetti blast went off in the lounge."
+      ]
+    }
+  }
+}

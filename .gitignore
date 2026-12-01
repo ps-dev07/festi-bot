@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+config/*.json
+!config/config.example.json
+plugins-local/
+data/*
+!data/plugin-state.example.json
+.DS_Store
+*.log
+*.sqlite*
+*.db*
+*.zip
+*.tar
+*.tar.gz

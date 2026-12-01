@@ -1,0 +1,13 @@
+services:
+  festibot:
+    build: .
+    env_file: .env
+    environment:
+      FESTIBOT_CONFIG_PATH: /app/config/config.json
+    volumes:
+      - ./config/config.json:/app/config/config.json:ro
+      - ./plugins-local:/app/plugins-local:ro
+      - festibot-data:/app/data
+
+volumes:
+  festibot-data:
